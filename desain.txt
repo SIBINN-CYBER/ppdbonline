@@ -1,0 +1,143 @@
+Desain Aplikasi PPDB Online SMP NEGERI 1 BANJARNEGARA
+Database: ppdbonline
+Struktur Database
+Tabel: siswa
+•	id_siswa (int, primary key, auto_increment)
+•	nomor_pendaftaran (varchar, unique)
+•	nama_lengkap (varchar)
+•	jenis_kelamin (enum: 'L', 'P')
+•	tempat_lahir (varchar)
+•	tanggal_lahir (date)
+•	alamat_lengkap (text)
+•	asal_sekolah (varchar)
+•	agama (enum: 'Islam', 'Kristen', 'Katolik', 'Hindu', 'Buddha', 'Konghucu')
+•	nama_orangtua (varchar)
+•	telepon_orangtua (varchar)
+•	email (varchar)
+•	jalur_pendaftaran (enum: 'prestasi_akademik', 'prestasi_non_akademik', 'afirmasi')
+•	status_pendaftaran (enum: 'pending', 'diterima', 'ditolak')
+•	tanggal_daftar (datetime)
+Tabel: nilai_raport
+•	id_nilai (int, primary key, auto_increment)
+•	id_siswa (int, foreign key)
+•	semester (int)
+•	matematika (decimal)
+•	bahasa_indonesia (decimal)
+•	bahasa_inggris (decimal)
+•	ipa (decimal)
+•	ips (decimal)
+•	pkn (decimal)
+•	rata_rata (decimal)
+Tabel: prestasi_non_akademik
+•	id_prestasi (int, primary key, auto_increment)
+•	id_siswa (int, foreign key)
+•	jenis_lomba (varchar)
+•	tingkat (enum: 'sekolah', 'kecamatan', 'kabupaten', 'provinsi', 'nasional')
+•	juara (int)
+•	tahun (year)
+•	sertifikat (varchar) // nama file upload
+Tabel: dokumen_afirmasi
+•	id_dokumen (int, primary key, auto_increment)
+•	id_siswa (int, foreign key)
+•	jenis_dokumen (enum: 'KIP', 'SKTM')
+•	nomor_dokumen (varchar)
+•	file_dokumen (varchar) // nama file upload
+•	tanggal_terbit (date)
+Tabel: admin
+•	id_admin (int, primary key, auto_increment)
+•	username (varchar)
+•	password (varchar) // dienkripsi
+•	nama_lengkap (varchar)
+•	level (enum: 'superadmin', 'admin')
+Tabel: pengumuman
+•	id_pengumuman (int, primary key, auto_increment)
+•	id_siswa (int, foreign key)
+•	tanggal_pengumuman (datetime)
+•	status_kelulusan (enum: 'diterima', 'ditolak')
+•	catatan (text)
+Fitur Frontend (Untuk Calon Siswa)
+1. Halaman Utama
+•	Header dengan logo SMP NEGERI 1 BANJARNEGARA
+•	Menu navigasi: Beranda, Pendaftaran, Pengumuman, Kontak
+•	Informasi umum tentang PPDB
+•	Jadwal pendaftaran
+•	Persyaratan umum
+2. Halaman Pendaftaran
+•	Formulir pendaftaran dengan field:
+o	Data pribadi (nama, jenis kelamin, tempat/tanggal lahir, alamat)
+o	Data orangtua (nama, telepon, email)
+o	Asal sekolah
+o	Pilihan jalur pendaftaran (prestasi akademik, prestasi non-akademik, afirmasi)
+•	Form dinamis berdasarkan jalur yang dipilih:
+o	Prestasi akademik: input nilai raport (semester 1-5)
+o	Prestasi non-akademik: form upload sertifikat dan input data prestasi
+o	Afirmasi: form upload dokumen KIP/SKTM dan input data dokumen
+•	Validasi form sebelum submit
+•	Setelah submit berhasil, menampilkan nomor pendaftaran yang unik
+3. Halaman Pengumuman
+•	Form input nomor pendaftaran
+•	Setelah submit, tampilkan status (diterima/ditolak) beserta informasi tambahan
+•	Jika diterima, tampilkan informasi kelengkapan administrasi selanjutnya
+•	Jika ditolak, tampilkan pesan motivasi dan opsi banding (jika ada)
+4. Halaman Kontak
+•	Informasi kontak panitia PPDB
+•	Alamat sekolah
+•	Form kontak untuk pertanyaan
+Fitur Backend (Untuk Admin)
+1. Login Admin
+•	Form login dengan username dan password
+•	Validasi credentials
+•	Session management
+2. Dashboard Admin
+•	Statistik pendaftar (total, diterima, ditolak, pending)
+•	Grafik pendaftar per jalur
+•	Notifikasi pendaftar baru
+3. Manajemen Pendaftar
+•	Tabel daftar semua pendaftar dengan filter:
+o	Berdasarkan status (pending, diterima, ditolak)
+o	Berdasarkan jalur
+o	Berdasarkan tanggal
+•	Fitur pencarian berdasarkan nama/nomor pendaftaran
+•	Aksi untuk setiap pendaftar:
+o	Lihat detail lengkap
+o	Verifikasi dokumen
+o	Ubah status (terima/tolak)
+o	Hapus data (jika diperlukan)
+4. Jurnal Penilaian
+•	Sistem penilaian otomatis berdasarkan:
+o	Prestasi akademik: rata-rata nilai raport
+o	Prestasi non-akademik: bobot berdasarkan tingkat dan juara
+o	Afirmasi: verifikasi dokumen
+•	Tampilan ranking calon siswa berdasarkan nilai
+•	Fitur penyesuaian nilai manual oleh admin
+5. Pengelolaan Pengumuman
+•	Generate pengumuman secara massal
+•	Kirim notifikasi email (jika ada)
+•	Cetak surat penerimaan
+6. Laporan
+•	Generate laporan statistik pendaftaran
+•	Export data ke Excel/PDF
+•	Cetak kartu peserta (jika diperlukan)
+Alur Proses Pendaftaran
+1.	Calon siswa mengisi formulir pendaftaran online
+2.	Sistem menghasilkan nomor pendaftaran unik
+3.	Calon siswa melengkapi dokumen sesuai jalur yang dipilih
+4.	Admin memverifikasi dokumen dan data
+5.	Sistem melakukan penilaian berdasarkan kriteria masing-masing jalur
+6.	Admin melakukan seleksi akhir dan menentukan status
+7.	Pengumuman dapat diakses dengan nomor pendaftaran
+8.	Siswa yang diterima melakukan daftar ulang
+Keamanan
+•	Enkripsi password
+•	Validasi input data
+•	Proteksi terhadap SQL injection
+•	Proteksi terhadap XSS
+•	Session management yang aman
+•	Captcha pada form pendaftaran
+•	Limit attempt login
+Desain Antarmuka
+•	Responsive design (bisa diakses via mobile dan desktop)
+•	Warna tema: biru dan putih (sesuai identitas sekolah)
+•	User-friendly dan mudah dinavigasi
+•	Loading time yang optimal
+
